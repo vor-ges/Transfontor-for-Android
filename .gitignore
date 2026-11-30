@@ -1,0 +1,51 @@
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Tt]est[Rr]esults/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# JetBrains Rider / IntelliJ
+.idea/
+*.sln.iml
+
+# Android build tools
+.gradle/
+.kotlin/
+local.properties
+.cxx/
+.externalNativeBuild/
+
+# Android packages (generated)
+*.apk
+*.aab
+
+# Signing keys and certificates
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# User-specific settings
+*.userprefs
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log

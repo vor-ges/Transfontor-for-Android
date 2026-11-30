@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Activity と intent-filter (ACTION_PROCESS_TEXT) は各 Activity クラスの属性から
+  ビルド時にこのマニフェストへ統合される。不要な権限は宣言しない。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application android:allowBackup="false" android:supportsRtl="true" />
+</manifest>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Transfontor.Android/Transfontor.Android.csproj" />
+    <Project Path="src/Transfontor.Core/Transfontor.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Transfontor.Core.Tests/Transfontor.Core.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- プラットフォーム非依存。Android / Windows API に依存しない。 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Transfontor.Core</RootNamespace>
+  </PropertyGroup>
+</Project>
