@@ -1,6 +1,5 @@
 using Android.App;
 using Android.OS;
-using Android.Text;
 using Android.Views;
 using Android.Widget;
 using Transfontor.Core;
@@ -28,6 +27,8 @@ public class MainActivity : BackAwareActivity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        AppSettings.Load(this);
+        UiHelper.ApplyWindow(this);
         _input = savedInstanceState?.GetString(StateInput) ?? string.Empty;
         _choosingStyle = savedInstanceState?.GetBoolean(StateChoosing) ?? false;
 
@@ -50,6 +51,24 @@ public class MainActivity : BackAwareActivity
         outState.PutBoolean(StateChoosing, _choosingStyle);
     }
 
+    /// <summary>テーマ・言語の変更後に、入力内容と今の画面を保ったまま作り直す。</summary>
+    private void Rebuild()
+    {
+        if (_editor is not null)
+        {
+            _input = _editor.Text ?? string.Empty;
+        }
+
+        if (_choosingStyle && _input.Length > 0)
+        {
+            ShowStyleList();
+        }
+        else
+        {
+            ShowInput();
+        }
+    }
+
     protected override void OnInterceptedBack()
     {
         // スタイル選択画面 → 入力画面 (入力内容は保持)
@@ -62,24 +81,18 @@ public class MainActivity : BackAwareActivity
         SetBackIntercept(false); // 入力画面での戻る操作は OS 標準 (アプリを閉じる)
 
         var root = UiHelper.CreateRoot(this);
-        root.AddView(UiHelper.Title(this, Strings.AppName));
+        root.AddView(HeaderBar.Build(this, Strings.AppName, Rebuild));
 
         var usage = UiHelper.Text(this, Strings.MainUsage, 13, UiHelper.TextSecondary);
         usage.SetPadding(UiHelper.Dp(this, 16), 0, UiHelper.Dp(this, 16), UiHelper.Dp(this, 8));
         root.AddView(usage);
 
-        _editor = new EditText(this)
-        {
-            Hint = Strings.InputHint,
-            Gravity = GravityFlags.Top | GravityFlags.Start,
-            InputType = InputTypes.ClassText | InputTypes.TextFlagMultiLine,
-        };
-        _editor.Text = _input;
+        _editor = UiHelper.CreateEditor(this, Strings.InputHint, _input);
         var editorParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, 0, 1f);
         editorParams.SetMargins(UiHelper.Dp(this, 16), 0, UiHelper.Dp(this, 16), 0);
         root.AddView(_editor, editorParams);
 
-        var reset = new Button(this) { Text = Strings.Reset };
+        var reset = UiHelper.CreateButton(this, Strings.Reset, primary: false);
         reset.Click += (_, _) =>
         {
             _input = string.Empty;
@@ -89,7 +102,7 @@ public class MainActivity : BackAwareActivity
         resetParams.SetMargins(UiHelper.Dp(this, 16), UiHelper.Dp(this, 8), UiHelper.Dp(this, 16), 0);
         root.AddView(reset, resetParams);
 
-        var next = new Button(this) { Text = Strings.GoToStyles };
+        var next = UiHelper.CreateButton(this, Strings.GoToStyles, primary: true);
         next.Click += (_, _) => OnGoToStyles();
         var nextParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent);
         nextParams.SetMargins(UiHelper.Dp(this, 16), UiHelper.Dp(this, 4), UiHelper.Dp(this, 16), UiHelper.Dp(this, 8));
@@ -118,7 +131,7 @@ public class MainActivity : BackAwareActivity
         SetBackIntercept(true);
 
         var root = UiHelper.CreateRoot(this);
-        root.AddView(UiHelper.Title(this, Strings.ChooseStyle));
+        root.AddView(HeaderBar.Build(this, Strings.ChooseStyle, Rebuild));
         root.AddView(UiHelper.SourceBlock(this, _input));
 
         var hint = UiHelper.Text(this, Strings.TapToCopyAndClose, 12, UiHelper.TextSecondary);

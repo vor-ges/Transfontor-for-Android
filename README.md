@@ -16,6 +16,8 @@ Select text in another app, choose Transfontor from the text selection menu, and
 - 23 Conversion Styles — The same styles and groups as the Windows version, such as Bold, Italic, Script, Fraktur, Monospace, Double-Struck, Circled, Squared, Fullwidth, Superscript, and Subscript.
 - Three Ways to Use It — The text selection menu, the Share menu, and the app itself.
 - Style Preview — Every style is listed with a preview of your own text converted in that style.
+- Multilingual Interface — Supports English, Japanese, German, Korean, Simplified Chinese, Traditional Chinese, and Turkish. Switch the language from the round button at the top right of the app.
+- Themes — White, Gray, and Black. Switch with the round sun button next to the language button.
 - No Permissions — Does not request any Android permissions.
 
 ## Conversion Styles
@@ -87,6 +89,15 @@ Some apps share more than the selection. For example, a browser may share the pa
 
 Pressing Back returns to the previous screen: from the style list to the input screen, and from the input screen the app closes. The input and the current screen are kept when the app moves to the background.
 
+### Language and Theme
+
+The two round buttons at the top right of the app switch the theme and the language.
+
+- Theme (sun) — Each tap cycles White → Gray → Black → White. It applies to every screen of the app, including the screens opened from the text selection menu and the Share menu.
+- Language (globe) — Opens a menu of the supported languages. Until you choose one, the app follows the language of your device (English if it is not supported).
+
+Both settings are saved and kept the next time you open the app. The "Transfontor" entry in the text selection menu and the Share menu is not translated.
+
 ## Notes
 
 - Transfontor does not change the font itself. Instead, it replaces characters with other Unicode characters.
@@ -95,7 +106,7 @@ Pressing Back returns to the previous screen: from the style list to the input s
 - Whether Transfontor appears in the text selection menu, and where, depends on the target app and the Android version. Replacement of selected text depends on the behavior of the target app; compatibility with every app is not guaranteed.
 - Transfontor only writes to the clipboard when you tap a style, and does not restore the previous clipboard contents.
 - Android 13 and later show their own confirmation when the clipboard is written.
-- The current interface language is Japanese.
+- Style names and group names are shown in English in every language, as in the Windows version.
 
 ## Development
 
@@ -125,7 +136,7 @@ pwsh tools/Verify-Manifest.ps1
 
 ## Version
 
-`0.2.0`
+`0.3.0`
 
 ## Author
 

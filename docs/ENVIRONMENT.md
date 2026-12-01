@@ -28,3 +28,14 @@ ProjectReference / submodule は使用しない。
 ## ビルド・実行 (Android)
     dotnet build src/Transfontor.Android -c Debug
     dotnet build src/Transfontor.Android -t:Run -f net10.0-android36.0   # 接続中の端末/エミュレータへ
+
+## Release APK
+
+配布用 APK は、0.2.0 と同じ Release キーストアを使って発行する。発行前に
+`TRANSFONTOR_KEYSTORE_PATH`、`TRANSFONTOR_KEYSTORE_PASSWORD`、`TRANSFONTOR_KEY_PASSWORD`
+を環境変数に設定し、次を実行する。
+
+    dotnet publish src/Transfontor.Android -c Release -f net10.0-android36.0
+
+Release は SDK アセンブリのリンクを有効にし、AOT とデバッグシンボルを無効にする。
+Debug 構成の APK や Android Debug キーで署名した APK は、配布用に使用しない。

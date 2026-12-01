@@ -8,14 +8,18 @@
 
     <ApplicationId>io.github.vor_ges.transfontor</ApplicationId>
     <ApplicationTitle>Transfontor</ApplicationTitle>
-    <ApplicationVersion>2</ApplicationVersion>
-    <ApplicationDisplayVersion>0.2.0</ApplicationDisplayVersion>
+    <ApplicationVersion>3</ApplicationVersion>
+    <ApplicationDisplayVersion>0.3.0</ApplicationDisplayVersion>
 
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
 
   <PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
+    <AndroidLinkMode>SdkOnly</AndroidLinkMode>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <AndroidIncludeDebugSymbols>false</AndroidIncludeDebugSymbols>
     <AndroidKeyStore>true</AndroidKeyStore>
     <AndroidSigningKeyStore>$(TRANSFONTOR_KEYSTORE_PATH)</AndroidSigningKeyStore>
     <AndroidSigningKeyAlias>transfontor-release</AndroidSigningKeyAlias>

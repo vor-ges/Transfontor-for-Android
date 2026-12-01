@@ -1,6 +1,5 @@
 using Android.Content;
 using Android.Text;
-using Android.Util;
 using Android.Views;
 using Android.Widget;
 using Transfontor.Core;
@@ -41,11 +40,7 @@ internal static class StyleListView
         var row = new LinearLayout(context) { Orientation = Orientation.Vertical, Clickable = true, Focusable = true };
         row.SetPadding(UiHelper.Dp(context, 16), UiHelper.Dp(context, 10), UiHelper.Dp(context, 16), UiHelper.Dp(context, 10));
 
-        var ripple = new TypedValue();
-        if (context.Theme!.ResolveAttribute(global::Android.Resource.Attribute.SelectableItemBackground, ripple, true))
-        {
-            row.SetBackgroundResource(ripple.ResourceId);
-        }
+        row.Background = UiHelper.Ripple();
 
         row.AddView(UiHelper.Text(context, font.Name, 12, UiHelper.TextSecondary));
 

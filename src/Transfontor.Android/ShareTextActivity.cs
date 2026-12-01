@@ -23,6 +23,8 @@ public class ShareTextActivity : Activity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        AppSettings.Load(this);
+        UiHelper.ApplyWindow(this);
 
         var shared = Intent?.GetCharSequenceExtra(Intent.ExtraText)?.ToString();
         if (string.IsNullOrEmpty(shared))

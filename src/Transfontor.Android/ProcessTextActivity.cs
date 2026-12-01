@@ -26,6 +26,8 @@ public class ProcessTextActivity : Activity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        AppSettings.Load(this);
+        UiHelper.ApplyWindow(this);
 
         var source = Intent?.GetCharSequenceExtra(Intent.ExtraProcessText)?.ToString();
         if (string.IsNullOrEmpty(source))
