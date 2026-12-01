@@ -35,6 +35,20 @@ internal static class UiHelper
         return view;
     }
 
+    public static LinearLayout SourceBlock(Context context, string text)
+    {
+        var block = new LinearLayout(context) { Orientation = Orientation.Vertical };
+        block.SetBackgroundColor(Surface);
+        block.SetPadding(Dp(context, 16), Dp(context, 8), Dp(context, 16), Dp(context, 8));
+
+        block.AddView(Text(context, Strings.OriginalText, 12, TextSecondary));
+        var source = Text(context, Core.TextPreview.Create(text, 120), 16, TextPrimary);
+        source.SetMaxLines(3);
+        source.Ellipsize = global::Android.Text.TextUtils.TruncateAt.End;
+        block.AddView(source);
+        return block;
+    }
+
     /// <summary>画面全体の縦並びルート。Android 15 以降の edge-to-edge に備え、システムバー分の余白を付ける。</summary>
     public static LinearLayout CreateRoot(Context context)
     {

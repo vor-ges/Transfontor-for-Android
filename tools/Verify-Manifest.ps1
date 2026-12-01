@@ -33,6 +33,17 @@ else {
         if (-not $f.SelectSingleNode("data[@android:mimeType='text/plain']", $ns)) { $errors += 'data mimeType text/plain missing' }
     }
 }
+$share = $xml.SelectSingleNode("//activity[contains(@android:name,'ShareTextActivity')]", $ns)
+if (-not $share) { $errors += 'activity ShareTextActivity not found' }
+else {
+    if ($share.GetAttribute('exported', 'http://schemas.android.com/apk/res/android') -ne 'true') { $errors += 'ShareTextActivity: android:exported != true' }
+    $sf = $share.SelectSingleNode("intent-filter[action/@android:name='android.intent.action.SEND']", $ns)
+    if (-not $sf) { $errors += 'intent-filter with SEND not found' }
+    else {
+        if (-not $sf.SelectSingleNode("category[@android:name='android.intent.category.DEFAULT']", $ns)) { $errors += 'SEND: category DEFAULT missing' }
+        if (-not $sf.SelectSingleNode("data[@android:mimeType='text/plain']", $ns)) { $errors += 'SEND: data mimeType text/plain missing' }
+    }
+}
 $launcher = $xml.SelectSingleNode("//activity[intent-filter/action/@android:name='android.intent.action.MAIN']", $ns)
 if (-not $launcher) { $errors += 'MAIN/LAUNCHER activity missing' }
 $app = $xml.SelectSingleNode('//application', $ns)
@@ -41,4 +52,4 @@ $perms = $xml.SelectNodes('//uses-permission', $ns) | ForEach-Object { $_.GetAtt
 Write-Host "uses-permission: $($perms -join ', ')"
 
 if ($errors.Count) { $errors | ForEach-Object { Write-Error $_ }; exit 1 }
-Write-Host 'OK: manifest contains the required PROCESS_TEXT intent-filter.' -ForegroundColor Green
+Write-Host 'OK: manifest contains the required PROCESS_TEXT and SEND intent-filters.' -ForegroundColor Green

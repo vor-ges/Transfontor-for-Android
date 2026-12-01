@@ -8,8 +8,8 @@
 
     <ApplicationId>io.github.vor_ges.transfontor</ApplicationId>
     <ApplicationTitle>Transfontor</ApplicationTitle>
-    <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>2</ApplicationVersion>
+    <ApplicationDisplayVersion>0.2.0</ApplicationDisplayVersion>
 
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
