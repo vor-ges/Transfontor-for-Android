@@ -4,6 +4,7 @@ namespace Transfontor.Android;
 internal static class Strings
 {
     public const string AppName = "Transfontor";
+    public const string HeaderTitle = "Transfontor v0.3.0";
 
     private static Texts _current = Languages.Get(Languages.English).Texts;
 

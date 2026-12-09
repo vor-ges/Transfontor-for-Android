@@ -81,7 +81,7 @@ public class MainActivity : BackAwareActivity
         SetBackIntercept(false); // 入力画面での戻る操作は OS 標準 (アプリを閉じる)
 
         var root = UiHelper.CreateRoot(this);
-        root.AddView(HeaderBar.Build(this, Strings.AppName, Rebuild));
+        root.AddView(HeaderBar.Build(this, Strings.HeaderTitle, Rebuild));
 
         var usage = UiHelper.Text(this, Strings.MainUsage, 13, UiHelper.TextSecondary);
         usage.SetPadding(UiHelper.Dp(this, 16), 0, UiHelper.Dp(this, 16), UiHelper.Dp(this, 8));
