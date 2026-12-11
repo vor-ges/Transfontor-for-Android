@@ -75,13 +75,30 @@ public class MainActivity : BackAwareActivity
         ShowInput();
     }
 
+    // バージョンは csproj の ApplicationDisplayVersion（マニフェストの versionName）を
+    // 正本とし、表示側に数値を書かない
+    private string HeaderTitleText()
+    {
+        try
+        {
+            var info = PackageManager?.GetPackageInfo(PackageName, 0);
+            return string.IsNullOrEmpty(info?.VersionName)
+                ? Strings.AppName
+                : $"{Strings.AppName} v{info.VersionName}";
+        }
+        catch
+        {
+            return Strings.AppName;
+        }
+    }
+
     private void ShowInput()
     {
         _choosingStyle = false;
         SetBackIntercept(false); // 入力画面での戻る操作は OS 標準 (アプリを閉じる)
 
         var root = UiHelper.CreateRoot(this);
-        root.AddView(HeaderBar.Build(this, Strings.HeaderTitle, Rebuild));
+        root.AddView(HeaderBar.Build(this, HeaderTitleText(), Rebuild));
 
         var usage = UiHelper.Text(this, Strings.MainUsage, 13, UiHelper.TextSecondary);
         usage.SetPadding(UiHelper.Dp(this, 16), 0, UiHelper.Dp(this, 16), UiHelper.Dp(this, 8));
